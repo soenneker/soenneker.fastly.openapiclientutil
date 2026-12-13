@@ -19,9 +19,10 @@ public sealed class FastlyOpenApiClientUtil : IFastlyOpenApiClientUtil
 
     public FastlyOpenApiClientUtil(IFastlyOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<FastlyOpenApiClient>(async token =>
+        _client = new AsyncSingleton<FastlyOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IFastlyOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
