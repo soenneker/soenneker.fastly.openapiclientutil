@@ -15,6 +15,7 @@ namespace Soenneker.Fastly.OpenApiClientUtil;
 /// <inheritdoc cref="IFastlyOpenApiClientUtil" />
 public sealed class FastlyOpenApiClientUtil : IFastlyOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<FastlyOpenApiClient> _client;
 
     public FastlyOpenApiClientUtil(IFastlyOpenApiHttpClient httpClientUtil)
@@ -24,7 +25,7 @@ public sealed class FastlyOpenApiClientUtil : IFastlyOpenApiClientUtil
             var clientProvider = (IFastlyOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new FastlyOpenApiClient(requestAdapter);
         });
