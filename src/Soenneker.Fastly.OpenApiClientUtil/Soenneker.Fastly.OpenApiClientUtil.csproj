@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Fastly.HttpClients" Version="11.0.229" />
+        <PackageReference Include="Soenneker.Fastly.HttpClients" Version="11.0.230" />
         <PackageReference Include="Soenneker.Fastly.OpenApiClient" Version="11.0.131" />
     </ItemGroup>
 </Project>
